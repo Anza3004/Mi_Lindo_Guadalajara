@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
 import { negocio } from "../data/negocio";
+import Analytics from "@vercel/analytics/astro";
 
 interface Props {
   title: string;
@@ -66,5 +67,6 @@ const {
     <Navbar />
     <slot />
     <Footer />
+    <Analytics />
   </body>
 </html>
