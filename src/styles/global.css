@@ -47,3 +47,38 @@
     );
   }
 }
+
+
+/* Movimiento suave de los adornos florales */
+@keyframes mecer {
+  0%, 100% { transform: rotate(-1.8deg); }
+  50% { transform: rotate(1.8deg); }
+}
+
+/* Las flores giran un poco hacia un lado y hacia el otro */
+@keyframes girar {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@layer utilities {
+  .flor-gira {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: girar 6s ease-in-out infinite;
+  }
+  .flor-gira-inv {
+    animation-direction: reverse;
+  }
+  .mecer {
+    animation: mecer 7s ease-in-out infinite;
+    transform-origin: 0% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mecer,
+  .flor-gira {
+    animation: none;
+  }
+}

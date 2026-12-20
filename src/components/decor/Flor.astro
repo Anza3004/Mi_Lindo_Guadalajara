@@ -1,0 +1,27 @@
+---
+// Flor de dos tonos hecha con pétalos SVG. Se usa dentro de un <svg>.
+import { c, PETALO } from "./paleta";
+
+interface Props {
+  x?: number;
+  y?: number;
+  s?: number;
+  rot?: number;
+  c1?: string;
+  c2?: string;
+  centro?: string;
+  inv?: boolean;
+  retraso?: number;
+}
+
+const { x = 0, y = 0, s = 1, rot = 0, c1 = c.rosa, c2 = c.rosaClaro, centro = c.naranja, inv = false, retraso = 0 } = Astro.props;
+---
+
+<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+  <g class={inv ? "flor-gira flor-gira-inv" : "flor-gira"} style={`animation-delay:${retraso}s`}>
+  {Array.from({ length: 8 }).map((_, i) => <path d={PETALO} transform={`rotate(${i * 45})`} fill={i % 2 ? c2 : c1} />)}
+  {Array.from({ length: 8 }).map((_, i) => <path d={PETALO} transform={`rotate(${i * 45 + 22.5}) scale(.55)`} fill={c.amarillo} opacity=".95" />)}
+  <circle r="9" fill={centro}></circle>
+  <circle r="4.5" fill="#fff3b0"></circle>
+  </g>
+</g>

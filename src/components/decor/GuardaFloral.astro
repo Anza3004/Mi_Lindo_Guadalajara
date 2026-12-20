@@ -1,0 +1,38 @@
+---
+// Guarda horizontal simétrica: flor central con ramas, hojas y florecitas a los lados.
+import Flor from "./Flor.astro";
+import { c, PETALO } from "./paleta";
+
+interface Props {
+  class?: string;
+}
+const { class: clase = "" } = Astro.props;
+
+const hojas = [
+  { x: 238, y: 58, r: -75, s: 0.42, f: c.turquesa },
+  { x: 222, y: 64, r: 150, s: 0.42, f: c.naranja },
+  { x: 196, y: 46, r: -35, s: 0.42, f: c.rosa },
+  { x: 180, y: 66, r: 165, s: 0.4, f: c.turquesa },
+  { x: 154, y: 74, r: 130, s: 0.38, f: c.morado },
+  { x: 150, y: 52, r: -20, s: 0.4, f: c.naranja },
+  { x: 118, y: 70, r: 150, s: 0.36, f: c.rosa },
+  { x: 112, y: 44, r: -45, s: 0.36, f: c.turquesa },
+  { x: 80, y: 62, r: 125, s: 0.34, f: c.amarillo },
+  { x: 74, y: 40, r: -60, s: 0.34, f: c.morado },
+];
+const rama = "M250 62 C 215 30 185 92 150 62 C 120 38 95 70 62 54 C 40 44 24 56 12 50";
+---
+
+<svg viewBox="0 0 600 124" class={clase} aria-hidden="true" focusable="false">
+  {
+    [false, true].map((espejo) => (
+      <g transform={espejo ? "translate(600 0) scale(-1 1)" : undefined}>
+        <path d={rama} fill="none" stroke={c.tinta} stroke-width="3" stroke-linecap="round"></path>
+        {hojas.map((h) => <path d={PETALO} fill={h.f} transform={`translate(${h.x} ${h.y}) rotate(${h.r}) scale(${h.s})`} />)}
+        <Flor x={52} y={50} s={0.3} retraso={-1} />
+        <Flor x={138} y={60} s={0.22} c1={c.morado} c2="#a56ac4" centro={c.amarillo} inv retraso={-3} />
+      </g>
+    ))
+  }
+  <Flor x={300} y={62} s={1.0} />
+</svg>

@@ -1,9 +1,11 @@
 ---
 // Footer de Mi Lindo Guadalajara
+import GuardaFloral from "../decor/GuardaFloral.astro";
 import { negocio } from "../../data/negocio";
 ---
 
 <footer class="mt-4">
+  <GuardaFloral class="mx-auto w-80 md:w-[32rem] -mb-3" />
   <div class="cenefa"></div>
   <div class="text-center text-sm text-tinta/70 px-6 py-8">
     {negocio.nombre} · {negocio.giro} · © {new Date().getFullYear()}

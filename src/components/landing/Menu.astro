@@ -1,6 +1,7 @@
 ---
 // Menú de Mi Lindo Guadalajara
 import { Image } from "astro:assets";
+import GuardaFloral from "../decor/GuardaFloral.astro";
 import { platillos } from "../../data/negocio";
 
 const imagenes = import.meta.glob<{ default: ImageMetadata }>("../../assets/platillos/*.jpg", {
@@ -12,6 +13,7 @@ const foto = (nombre: string) => imagenes[`../../assets/platillos/${nombre}.jpg`
 <section id="menu" class="py-20 px-6">
   <div class="max-w-5xl mx-auto">
     <div class="text-center mb-12">
+      <GuardaFloral class="mx-auto w-72 md:w-[28rem] mb-4" />
       <p class="font-extrabold text-xs tracking-[0.3em] text-turquesa uppercase mb-3">Nuestro menú</p>
       <h2 class="font-script text-4xl md:text-5xl text-rosa">Ven y disfruta</h2>
     </div>
