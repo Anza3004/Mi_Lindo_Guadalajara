@@ -1,0 +1,22 @@
+---
+// Navbar de Mi Lindo Guadalajara
+import { negocio } from "../../data/negocio";
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-rosa">
+  <div class="max-w-5xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="/" class="font-script text-xl md:text-2xl text-rosa">{negocio.nombre}</a>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#menu" class="text-sm font-semibold text-tinta hover:text-rosa transition-colors">Menú</a>
+      <a href="#horario" class="text-sm font-semibold text-tinta hover:text-rosa transition-colors">Horario</a>
+    </div>
+
+    <a
+      href={`tel:${negocio.telefonoE164}`}
+      class="text-sm font-extrabold bg-rosa text-white px-5 py-2.5 rounded-full hover:bg-rosa-dark transition-colors"
+    >
+      Llamar
+    </a>
+  </div>
+</nav>

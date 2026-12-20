@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta de Mi Lindo Guadalajara */
+  --color-rosa: #e6007e;
+  --color-rosa-dark: #a00058;
+  --color-rosa-light: #f06aa8;
+  --color-naranja: #f7941d;
+  --color-turquesa: #12a8a0;
+  --color-crema: #fff6e0;
+  --color-tinta: #2b1a22;
+
+  /* Fuentes */
+  --font-sans: "Poppins", sans-serif;
+  --font-script: "Pacifico", cursive;
+
+  /* Radios */
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-crema);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .cenefa {
+    height: 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-rosa) 0 24px,
+      var(--color-naranja) 24px 48px,
+      var(--color-turquesa) 48px 72px
+    );
+  }
+}

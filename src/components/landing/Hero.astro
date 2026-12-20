@@ -1,0 +1,45 @@
+---
+// Hero de Mi Lindo Guadalajara
+import { Image } from "astro:assets";
+import logo from "../../assets/logo.png";
+import { negocio } from "../../data/negocio";
+---
+
+<section class="relative pt-28 pb-16 px-6 text-center overflow-hidden">
+  <div class="max-w-2xl mx-auto">
+    <Image
+      src={logo}
+      alt={`Logo de ${negocio.nombre}, ${negocio.giro.toLowerCase()}`}
+      width={220}
+      height={220}
+      class="mx-auto rounded-full shadow-lg"
+      loading="eager"
+    />
+
+    <h1 class="mt-8 inline-block bg-rosa text-white font-extrabold text-3xl md:text-5xl px-8 py-3 rounded-xl shadow-[0_4px_0_var(--color-rosa-dark)]">
+      ¿Hambre?
+    </h1>
+
+    <p class="font-script text-3xl md:text-4xl mt-5">{negocio.lema}</p>
+
+    <p class="mt-4 text-base md:text-lg text-tinta/80 max-w-lg mx-auto leading-relaxed">
+      {negocio.giro}. Birria de res, quesabirria, tacos doraditos y menudo, todos los días.
+    </p>
+
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a
+        href={`tel:${negocio.telefonoE164}`}
+        class="w-full sm:w-auto px-8 py-4 bg-rosa text-white font-extrabold rounded-full hover:bg-rosa-dark transition-colors"
+      >
+        {negocio.llamar}: {negocio.telefono}
+      </a>
+      <a
+        href="#menu"
+        class="w-full sm:w-auto px-8 py-4 border-2 border-rosa text-rosa font-semibold rounded-full hover:bg-rosa/10 transition-colors"
+      >
+        Ver menú
+      </a>
+    </div>
+  </div>
+  <div class="cenefa absolute left-0 right-0 bottom-0"></div>
+</section>

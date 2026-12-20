@@ -1,0 +1,47 @@
+---
+// Menú de Mi Lindo Guadalajara
+import { Image } from "astro:assets";
+import { platillos } from "../../data/negocio";
+
+const imagenes = import.meta.glob<{ default: ImageMetadata }>("../../assets/platillos/*.jpg", {
+  eager: true,
+});
+const foto = (nombre: string) => imagenes[`../../assets/platillos/${nombre}.jpg`].default;
+---
+
+<section id="menu" class="py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="font-extrabold text-xs tracking-[0.3em] text-turquesa uppercase mb-3">Nuestro menú</p>
+      <h2 class="font-script text-4xl md:text-5xl text-rosa">Ven y disfruta</h2>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        platillos.map((p) => (
+          <article class="bg-white border-[3px] border-naranja rounded-[20px] overflow-hidden shadow-lg shadow-rosa/10">
+            <Image
+              src={foto(p.imagen)}
+              alt={p.alt}
+              width={600}
+              height={450}
+              class="w-full aspect-[4/3] object-cover"
+              loading="lazy"
+            />
+            <div class="flex items-center justify-between gap-3 bg-rosa text-white px-5 py-3">
+              <h3 class="font-extrabold leading-tight">
+                {p.nombre}
+                {p.nota && <small class="block font-normal text-xs opacity-90">{p.nota}</small>}
+              </h3>
+              {p.precio && (
+                <span class="bg-white text-rosa font-extrabold rounded-full px-4 py-1.5 whitespace-nowrap">
+                  {p.precio}
+                </span>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
