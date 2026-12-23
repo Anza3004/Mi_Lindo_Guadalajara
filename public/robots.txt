@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mi-lindo-guadalajara.vercel.app/sitemap-index.xml
+Sitemap: https://milindoguadalajara.vercel.app/sitemap-index.xml

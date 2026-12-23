@@ -19,4 +19,4 @@ npm run build    # build de producción en dist/
 - `src/data/negocio.ts`: teléfono, horario y la lista de platillos con sus precios.
 - `src/assets/platillos/`: fotos de los platillos.
 - `src/styles/global.css`: colores y fuentes.
-- `astro.config.mjs`: pon en `site` la URL final de Vercel.
+- `astro.config.mjs`: `site` ya apunta a https://milindoguadalajara.vercel.app.

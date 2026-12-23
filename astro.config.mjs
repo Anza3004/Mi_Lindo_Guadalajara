@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://mi-lindo-guadalajara.vercel.app',
+  site: 'https://milindoguadalajara.vercel.app',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
