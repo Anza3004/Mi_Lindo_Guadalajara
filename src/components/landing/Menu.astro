@@ -2,12 +2,17 @@
 // Menú de Mi Lindo Guadalajara
 import { Image } from "astro:assets";
 import GuardaFloral from "../decor/GuardaFloral.astro";
-import { platillos } from "../../data/negocio";
+import { platillos, antojos, bebidas } from "../../data/negocio";
 
 const imagenes = import.meta.glob<{ default: ImageMetadata }>("../../assets/platillos/*.jpg", {
   eager: true,
 });
 const foto = (nombre: string) => imagenes[`../../assets/platillos/${nombre}.jpg`].default;
+
+const listas = [
+  { titulo: "Más antojos", items: antojos },
+  { titulo: "Bebidas", items: bebidas },
+];
 ---
 
 <section id="menu" class="py-20 px-6">
@@ -30,18 +35,48 @@ const foto = (nombre: string) => imagenes[`../../assets/platillos/${nombre}.jpg`
               class="w-full aspect-[4/3] object-cover"
               loading="lazy"
             />
-            <div class="flex items-center justify-between gap-3 bg-rosa text-white px-5 py-3">
+            <div class="bg-rosa text-white px-5 py-3">
               <h3 class="font-extrabold leading-tight">
                 {p.nombre}
                 {p.nota && <small class="block font-normal text-xs opacity-90">{p.nota}</small>}
               </h3>
-              {p.precio && (
-                <span class="bg-white text-rosa font-extrabold rounded-full px-4 py-1.5 whitespace-nowrap">
-                  {p.precio}
-                </span>
-              )}
+              <div class="flex flex-wrap gap-2 mt-2">
+                {p.precios.map((pr) => (
+                  <span class="bg-white text-rosa font-extrabold rounded-full px-4 py-1 whitespace-nowrap">
+                    {pr.etiqueta && <span class="font-semibold text-xs mr-1">{pr.etiqueta}</span>}
+                    {pr.valor}
+                  </span>
+                ))}
+              </div>
             </div>
           </article>
+        ))
+      }
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 mt-8">
+      {
+        listas.map((l) => (
+          <div class="bg-white border-[3px] border-turquesa rounded-[20px] p-6">
+            <h3 class="font-script text-2xl text-rosa text-center mb-4">{l.titulo}</h3>
+            <ul class="space-y-3">
+              {l.items.map((i) => (
+                <li class="flex items-end gap-2">
+                  <span class="font-semibold">{i.nombre}</span>
+                  <span class="flex-1 border-b-2 border-dotted border-naranja/60 mb-1.5" />
+                  <span class="font-extrabold text-rosa whitespace-nowrap">
+                    {i.precios.map((pr, k) => (
+                      <>
+                        {k > 0 && <span class="text-tinta/40 font-normal"> · </span>}
+                        {pr.etiqueta && <span class="font-semibold text-xs text-tinta/70 mr-1">{pr.etiqueta}</span>}
+                        {pr.valor}
+                      </>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))
       }
     </div>
