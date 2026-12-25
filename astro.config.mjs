@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://milindoguadalajara.vercel.app',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('imprimible') })],
   vite: {
     plugins: [tailwindcss()],
   },

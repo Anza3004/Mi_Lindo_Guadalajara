@@ -1,0 +1,356 @@
+---
+// Hoja imprimible del menú (tamaño carta) con código QR. Se abre en /imprimible y se guarda como PDF desde el navegador.
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import EsquinaFloral from "../components/decor/EsquinaFloral.astro";
+import GuardaFloral from "../components/decor/GuardaFloral.astro";
+import { negocio, platillos, antojos, bebidas } from "../data/negocio";
+
+const imagenes = import.meta.glob<{ default: ImageMetadata }>("../assets/platillos/*.jpg", { eager: true });
+const foto = (nombre: string) => imagenes[`../assets/platillos/${nombre}.jpg`].default;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Menú imprimible · {negocio.nombre}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="hoja">
+      <EsquinaFloral class="esq izq" />
+      <EsquinaFloral class="esq der" />
+
+      <header class="cabeza">
+        <Image src={logo} alt={`Logo de ${negocio.nombre}`} width={240} height={240} class="logo" loading="eager" />
+        <div class="cinta">NUESTRO MENÚ</div>
+        <p class="lema">{negocio.lema}</p>
+      </header>
+
+      <section class="rejilla">
+        {
+          platillos.map((p) => (
+            <article class="tarjeta">
+              <Image src={foto(p.imagen)} alt={p.alt} width={420} height={300} class="foto" />
+              <div class="etiqueta">
+                <h2>{p.nombre}</h2>
+                {p.nota && <small>{p.nota}</small>}
+                <div class="chips">
+                  {p.precios.map((pr) => (
+                    <span class="chip">
+                      {pr.etiqueta && <i>{pr.etiqueta}</i>}
+                      {pr.valor}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+        <article class="tarjeta info">
+          <h2>Horario</h2>
+          <p>{negocio.horarioDias}</p>
+          <p class="hora">{negocio.horario}</p>
+          <p class="tel">{negocio.telefono}</p>
+          <p class="llama">{negocio.llamar}</p>
+        </article>
+      </section>
+
+      <section class="abajo">
+        <div class="listas">
+          <div>
+            <h3>Más antojos</h3>
+            <ul>
+              {
+                antojos.map((i) => (
+                  <li>
+                    <span>{i.nombre}</span>
+                    <b>{i.precios.map((pr) => `${pr.etiqueta ? pr.etiqueta + " " : ""}${pr.valor}`).join(" · ")}</b>
+                  </li>
+                ))
+              }
+            </ul>
+            <h3 class="seg">Bebidas</h3>
+            <ul>
+              {
+                bebidas.map((i) => (
+                  <li>
+                    <span>{i.nombre}</span>
+                    <b>{i.precios.map((pr) => `${pr.etiqueta ? pr.etiqueta + " " : ""}${pr.valor}`).join(" · ")}</b>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+        <div class="qr">
+          <img src="/qr-menu.png" alt="Código QR del menú digital" />
+          <p>Escanea y ve el menú en tu celular</p>
+        </div>
+      </section>
+
+      <GuardaFloral class="guarda" />
+      <div class="cenefa pie"></div>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  html,
+  body {
+    margin: 0;
+    background: #e9e1cd;
+  }
+  .hoja {
+    position: relative;
+    width: 816px;
+    height: 1056px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--color-crema);
+    font-family: var(--font-sans);
+    color: var(--color-tinta);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @media print {
+    html,
+    body {
+      background: none;
+    }
+    .hoja {
+      margin: 0;
+    }
+  }
+  .esq {
+    position: absolute;
+    top: 6px;
+    width: 190px;
+  }
+  .esq.izq {
+    left: 6px;
+  }
+  .esq.der {
+    right: 6px;
+    transform: scaleX(-1);
+  }
+  .cabeza {
+    position: relative;
+    text-align: center;
+    padding-top: 14px;
+  }
+  .logo {
+    display: block;
+    margin: 0 auto;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+  }
+  .cinta {
+    display: inline-block;
+    margin-top: 6px;
+    background: var(--color-rosa);
+    color: #fff;
+    font-weight: 800;
+    font-size: 25px;
+    letter-spacing: 1px;
+    padding: 5px 34px;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--color-rosa-dark);
+  }
+  .lema {
+    margin: 2px 0 0;
+    font-family: var(--font-script);
+    font-size: 24px;
+  }
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 18px 40px 0;
+  }
+  .tarjeta {
+    background: #fff;
+    border: 3px solid var(--color-naranja);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .foto {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+  }
+  .etiqueta {
+    background: var(--color-rosa);
+    color: #fff;
+    padding: 7px 10px 9px;
+    min-height: 90px;
+  }
+  .etiqueta h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .etiqueta small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.92;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .chip {
+    background: #fff;
+    color: var(--color-rosa);
+    font-weight: 800;
+    font-size: 13px;
+    border-radius: 999px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+  .chip i {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 9px;
+    margin-right: 4px;
+  }
+  .tarjeta.info {
+    border-color: var(--color-turquesa);
+    text-align: center;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .info h2 {
+    margin: 0;
+    color: var(--color-rosa);
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .info p {
+    margin: 2px 0;
+    font-size: 13px;
+  }
+  .info .hora {
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1.15;
+  }
+  .info .tel {
+    margin-top: 10px;
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--color-rosa);
+  }
+  .info .llama {
+    font-family: var(--font-script);
+    color: #fff;
+    background: var(--color-rosa);
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .abajo {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 16px;
+    padding: 16px 40px 0;
+  }
+  .listas {
+    background: #fff;
+    border: 3px solid var(--color-turquesa);
+    border-radius: 18px;
+    padding: 8px 18px 10px;
+  }
+  .listas h3 {
+    margin: 0 0 3px;
+    text-align: center;
+    font-family: var(--font-script);
+    font-size: 19px;
+    color: var(--color-rosa);
+    font-weight: 400;
+  }
+  .listas h3.seg {
+    margin-top: 6px;
+  }
+  .listas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .listas li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 2.5px 0;
+  }
+  .listas li::after {
+    content: "";
+    order: 2;
+    flex: 1;
+    border-bottom: 2px dotted rgba(247, 148, 29, 0.7);
+    transform: translateY(-3px);
+  }
+  .listas li b {
+    order: 3;
+    color: var(--color-rosa);
+    font-weight: 800;
+  }
+  .qr {
+    background: #fff;
+    border: 3px solid var(--color-rosa);
+    border-radius: 18px;
+    text-align: center;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .qr img {
+    width: 140px;
+    height: 140px;
+  }
+  .qr p {
+    margin: 4px 0 0;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--color-rosa);
+  }
+  .guarda {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    width: 360px;
+    transform: translateX(-50%);
+  }
+  .pie {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+</style>
